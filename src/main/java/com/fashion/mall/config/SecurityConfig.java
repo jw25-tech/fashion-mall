@@ -1,6 +1,5 @@
 package com.fashion.mall.config;
 
-
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -21,24 +20,31 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/",
                                 "/members/**",
+                                "/item/**",
+                                "/images/**",
                                 "/css/**",
-                                "/js/**",
-                                "/images/**"
+                                "/js/**"
                         ).permitAll()
+
+                        .requestMatchers("/admin/**").hasRole("ADMIN")
+
                         .anyRequest().authenticated()
                 )
+
                 .formLogin(form -> form
                         .loginPage("/members/login")
                         .loginProcessingUrl("/members/login")
                         .usernameParameter("email")
-                        .defaultSuccessUrl("/main")
+                        .defaultSuccessUrl("/main", true)
                         .failureUrl("/members/login/error")
                         .permitAll()
                 )
+
                 .logout(logout -> logout
-                .logoutUrl("/members/logout")
-                .logoutSuccessUrl("/")
-        );
+                        .logoutUrl("/members/logout")
+                        .logoutSuccessUrl("/")
+                        .permitAll()
+                );
 
         return http.build();
     }
