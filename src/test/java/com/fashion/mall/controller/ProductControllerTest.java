@@ -16,7 +16,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @TestPropertySource(locations="classpath:application-test.properties")
-class ItemControllerTest {
+class ProductControllerTest {
 
     @Autowired
     MockMvc mockMvc;
@@ -24,14 +24,14 @@ class ItemControllerTest {
     @Test
     @DisplayName("상품 등록 페이지 권한 테스트")
     @WithMockUser(username = "admin", roles = "ADMIN")
-    public void itemFormTest() throws Exception {
-        mockMvc.perform(MockMvcRequestBuilders.get("/admin/item/new")).andDo(print()).andExpect(status().isOk());
+    public void productFormTest() throws Exception {
+        mockMvc.perform(MockMvcRequestBuilders.get("/admin/product/new")).andDo(print()).andExpect(status().isOk());
     }
 
     @Test
     @DisplayName("상품 등록 페이지 일반 회원 접근 테스트")
     @WithMockUser(username = "user", roles = "USER")
-    public void itemFormNotAdminTest() throws Exception{
-        mockMvc.perform(MockMvcRequestBuilders.get("/admin/item/new")).andDo(print()).andExpect(status().isForbidden());
+    public void productFormNotAdminTest() throws Exception{
+        mockMvc.perform(MockMvcRequestBuilders.get("/admin/product/new")).andDo(print()).andExpect(status().isForbidden());
     }
 }

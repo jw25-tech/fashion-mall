@@ -6,12 +6,12 @@ import lombok.Setter;
 
 @Entity
 @Getter @Setter
-@Table(name="cart_item")
-public class CartItem {
+@Table(name="cart_product")
+public class CartProduct {
 
     @Id
     @GeneratedValue
-    @Column(name = "cart_item_id")
+    @Column(name = "cart_product_id")
     private Long id;
 
     @ManyToOne
@@ -19,7 +19,7 @@ public class CartItem {
     private Cart cart;
 
     @ManyToOne
-    @JoinColumn(name = "item_id")
+    @JoinColumn(name = "product_id")
     private Product product;
 
     private int count;
