@@ -2,6 +2,7 @@ package com.fashion.mall.entity;
 
 import com.fashion.mall.constant.ProductStatus;
 import com.fashion.mall.repository.MemberRepository;
+import com.fashion.mall.repository.OrderProductRepository;
 import com.fashion.mall.repository.OrderRepository;
 import com.fashion.mall.repository.ProductRepository;
 import jakarta.persistence.EntityManager;
@@ -30,6 +31,9 @@ public class OrderTest {
 
     @Autowired
     MemberRepository memberRepository;
+
+    @Autowired
+    OrderProductRepository orderProductRepository;
 
     @PersistenceContext
     EntityManager em;
@@ -96,5 +100,20 @@ public class OrderTest {
         Order order = this.createOrder();
         order.getOrderProducts().remove(0);
         em.flush();
+    }
+
+    @Test
+    @DisplayName("지연 로딩 테스트")
+    public void lazyLoadingTest() {
+        Order order = this.createOrder();
+        Long orderProductId = order.getOrderProducts().get(0).getId();
+        em.flush();
+        em.clear();
+
+        OrderProduct orderProduct = orderProductRepository.findById(orderProductId).orElseThrow(EntityNotFoundException::new);
+        System.out.println("Order class : " + orderProduct.getOrder().getClass());
+        System.out.println("===========================");
+        orderProduct.getOrder().getOrderDate();
+        System.out.println("===========================");
     }
 }
