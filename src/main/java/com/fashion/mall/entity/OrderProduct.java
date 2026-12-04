@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Getter @Setter
-public class OrderProduct {
+public class OrderProduct extends BaseEntity {
 
     @Id @GeneratedValue
     @Column(name = "order_product_id")
@@ -25,8 +25,4 @@ public class OrderProduct {
     private int orderPrice;  // 주문가격과 상품가격의 구분필요
 
     private int count;  // 재고수량과 주문수량의 구분 필요
-
-    private LocalDateTime regTime;
-
-    private LocalDateTime updateTime;
 }

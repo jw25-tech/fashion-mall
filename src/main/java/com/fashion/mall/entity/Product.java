@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 @ToString
-public class Product {
+public class Product extends BaseEntity{
 
     @Id
     @Column(name="product_id")
@@ -35,8 +35,4 @@ public class Product {
 
     @Enumerated(EnumType.STRING)
     private ProductStatus productStatus;
-
-    private LocalDateTime regTime;  // 등록 시간
-
-    private LocalDateTime updateTime; // 수정 시간
 }

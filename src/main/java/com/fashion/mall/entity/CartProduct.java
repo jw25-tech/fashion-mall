@@ -7,7 +7,7 @@ import lombok.Setter;
 @Entity
 @Getter @Setter
 @Table(name="cart_product")
-public class CartProduct {
+public class CartProduct extends BaseEntity{
 
     @Id
     @GeneratedValue
